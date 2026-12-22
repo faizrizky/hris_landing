@@ -11,7 +11,7 @@ const cmsUrl = new URL(process.env.CMS_PUBLIC_URL ?? DEFAULT_CMS_URL)
 const DEV_ALLOWED_ORIGINS = ['192.168.*.*', '10.*.*.*', '172.16.*.*', '*.local']
 
 /** Alamat CMS yang dipakai server landing untuk mengambil file media. */
-const CMS_SERVER_ORIGIN = new URL(process.env.CMS_URL ?? DEFAULT_CMS_URL).origin
+const CMS_SERVER_ORIGIN = new URL(process.env.MEDIA_PROXY_ORIGIN ?? process.env.CMS_URL ?? DEFAULT_CMS_URL).origin
 
 const nextConfig: NextConfig = {
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
