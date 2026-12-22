@@ -1,54 +1,38 @@
 import { revalidatePath, revalidateTag } from 'next/cache'
-import { timingSafeEqual } from 'node:crypto'
+import { NextResponse, type NextRequest } from 'next/server'
+import { z } from 'zod'
 
-import { NextRequest, NextResponse } from 'next/server'
-import { array, object, string, type InferType } from 'yup'
+import { safeEqual } from '@/lib/server/timing-safe'
 
 const REVALIDATE_SECRET_HEADER = 'x-revalidate-secret'
 const BEARER_PREFIX = 'Bearer '
-/** Segera kedaluwarsa: setelah editor menyimpan di CMS, permintaan berikutnya tidak boleh menerima data lama. */
-const CACHE_PROFILE = { expire: 0 }
 
-const revalidateBodySchema = object({
-  paths: array().of(string().required().matches(/^\//)).default([]),
-  tags: array().of(string().required()).default([]),
+const revalidateBodySchema = z.object({
+  paths: z.array(z.string().regex(/^\//)).default([]),
+  tags: z.array(z.string().min(1)).default([]),
 })
 
-type RevalidateBody = InferType<typeof revalidateBodySchema>
-
-/** Rahasia dikirim CMS sebagai `Authorization: Bearer …`; header `x-revalidate-secret` tetap diterima. */
-const readSecret = (request: NextRequest): string => {
+function readSecret(request: NextRequest): string {
   const authorization = request.headers.get('authorization') ?? ''
   if (authorization.startsWith(BEARER_PREFIX)) return authorization.slice(BEARER_PREFIX.length)
   return request.headers.get(REVALIDATE_SECRET_HEADER) ?? ''
 }
 
-const isSecretValid = (provided: string, expected: string): boolean => {
-  const providedBytes = Buffer.from(provided)
-  const expectedBytes = Buffer.from(expected)
-  return providedBytes.length === expectedBytes.length && timingSafeEqual(providedBytes, expectedBytes)
-}
-
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const secret = process.env.REVALIDATE_SECRET
-
-  if (!secret || !isSecretValid(readSecret(request), secret)) {
+  if (!secret || !safeEqual(readSecret(request), secret)) {
     return NextResponse.json({ message: 'Unauthorized' }, { status: 401 })
   }
 
-  let body: RevalidateBody
-
+  let body: z.infer<typeof revalidateBodySchema>
   try {
-    body = await revalidateBodySchema.validate(await request.json(), { stripUnknown: true })
+    body = revalidateBodySchema.parse(await request.json())
   } catch {
     return NextResponse.json({ message: 'Invalid body' }, { status: 400 })
   }
 
-  const paths = body.paths ?? []
-  const tags = body.tags ?? []
+  body.paths.forEach((path) => revalidatePath(path))
+  body.tags.forEach((tag) => revalidateTag(tag, { expire: 0 }))
 
-  paths.forEach((path) => revalidatePath(path))
-  tags.forEach((tag) => revalidateTag(tag, CACHE_PROFILE))
-
-  return NextResponse.json({ revalidated: true, paths, tags })
+  return NextResponse.json({ revalidated: true, paths: body.paths, tags: body.tags })
 }

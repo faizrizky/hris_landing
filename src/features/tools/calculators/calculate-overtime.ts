@@ -95,7 +95,12 @@ export const overtimeCalculator: CalculatorDefinition = {
         { label: 'Upah sejam', value: formatRupiah(hourlyWage) },
         { label: 'Jam setara', value: `${formatDecimal(weightedHours)} jam` },
       ],
-      note: 'Hari kerja biasa: jam pertama 1,5 kali, jam berikutnya 2 kali.',
+      note:
+        values.dayType === 'workday'
+          ? 'Hari kerja biasa: jam pertama 1,5 kali, jam berikutnya 2 kali.'
+          : values.workDays === '5'
+            ? 'Hari libur (5 hari kerja): jam 1–8 sebesar 2 kali, jam ke-9 sebesar 3 kali, jam ke-10+ sebesar 4 kali.'
+            : 'Hari libur (6 hari kerja): jam 1–7 sebesar 2 kali, jam ke-8 sebesar 3 kali, jam ke-9+ sebesar 4 kali.',
     }
   },
 }
