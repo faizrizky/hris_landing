@@ -14,6 +14,7 @@ const DEV_ALLOWED_ORIGINS = ['192.168.*.*', '10.*.*.*', '172.16.*.*', '*.local']
 const CMS_SERVER_ORIGIN = new URL(process.env.CMS_URL ?? DEFAULT_CMS_URL).origin
 
 const nextConfig: NextConfig = {
+  output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
   allowedDevOrigins: DEV_ALLOWED_ORIGINS,
   async rewrites() {
     return [{ source: '/api/media/file/:path*', destination: `${CMS_SERVER_ORIGIN}/api/media/file/:path*` }]
