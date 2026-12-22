@@ -71,7 +71,7 @@ const MAX_AUTO_ROWS = 6;
 const toPhoneScreen = (field: MediaField) => {
   const media = asMedia(field);
 
-  return media ? { src: media.url as string, alt: media.alt || "Layar aplikasi HRIS" } : null;
+  return media ? { src: media.url as string, alt: media.alt || "Layar aplikasi Sigi" } : null;
 };
 
 /** Baris isi visual: manual dari CMS, atau otomatis dari fitur, solusi, atau daftar kalkulator. */

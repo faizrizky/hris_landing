@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const image = mediaUrl(solution.meta?.image)
 
   return {
-    title: solution.meta?.title || `HRIS untuk ${solution.name}`,
+    title: solution.meta?.title || `Sigi untuk ${solution.name}`,
     description: solution.meta?.description || solution.tagline,
     openGraph: image ? { images: [image] } : undefined,
   }

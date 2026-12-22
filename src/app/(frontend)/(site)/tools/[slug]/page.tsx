@@ -57,7 +57,7 @@ export default async function CalculatorPage({ params }: Args) {
             <div>
               <h2 className="text-2xl font-extrabold leading-tight">Ingin urusan HR ini berjalan otomatis?</h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
-                Lihat langsung bagaimana absensi, pengajuan, dan slip gaji bekerja di aplikasi HRIS lewat demo 30 menit.
+                Lihat langsung bagaimana absensi, pengajuan, dan slip gaji bekerja di aplikasi Sigi lewat demo 30 menit.
               </p>
             </div>
             <PillLink href={DEMO_HREF} variant="dark" className="shrink-0">

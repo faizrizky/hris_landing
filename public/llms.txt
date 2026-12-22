@@ -1,6 +1,6 @@
-# SigiHR
+# Sigi
 
-> SigiHR adalah ekosistem Rekrutmen AI (Resume Screening deterministik & Background Check berbasis persetujuan UU PDP), Core HRIS, dan Aplikasi Mobile untuk startup hingga perusahaan menengah-besar di Indonesia.
+> Sigi adalah ekosistem Rekrutmen AI (Resume Screening deterministik & Background Check berbasis persetujuan UU PDP), Core HRIS, dan Aplikasi Mobile untuk startup hingga perusahaan menengah-besar di Indonesia.
 
 ## Fokus Produk Utama
 - **Rekrutmen AI — Resume Screening (`/rekrutmen`)**: Skoring CV deterministik berbasis 9 metrik berbobot (Relevansi Skill, Pengalaman, Format ATS, Konsistensi Tanggal, Kelengkapan, Pendidikan, Tata Tulis, Pencapaian, Sertifikasi) tanpa halusinasi dan hemat biaya untuk volume besar.

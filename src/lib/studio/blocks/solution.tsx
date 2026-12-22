@@ -77,11 +77,11 @@ export function createSolutionConfig(context: StudioContext & { backPath: string
       render: Pains as never,
     },
     solutionPoints: {
-      label: L("How HRIS helps", "Cara HRIS membantu"),
+      label: L("How Sigi helps", "Cara Sigi membantu"),
       fields: {
         points: list(
-          "Ways HRIS helps",
-          "Cara HRIS membantu",
+          "Ways Sigi helps",
+          "Cara Sigi membantu",
           {
             title: text("Title", "Judul"),
             description: textarea("Description", "Deskripsi"),

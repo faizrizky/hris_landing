@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main className="wrap flex min-h-svh flex-col justify-between py-8">
       <Link href="/" className="text-[1.5rem] font-extrabold leading-none tracking-[-0.06em]">
-        HRIS
+        Sigi
       </Link>
       <div>
         <h1 className="t-display">404</h1>

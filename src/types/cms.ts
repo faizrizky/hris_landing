@@ -180,6 +180,16 @@ export interface Page {
     | PromoBentoBlock
     | PartnersBlock
     | LayoutSectionBlock
+    | SigiHeroBlock
+    | SigiCardsBlock
+    | SigiStoryBlock
+    | SigiFlowBlock
+    | SigiPhonesBlock
+    | SigiCasesBlock
+    | SigiPlansBlock
+    | SigiEstimateBlock
+    | SigiCompareBlock
+    | SigiCtaBlock
     | BadgeElement
     | HeadingElement
     | ParagraphElement
@@ -335,6 +345,7 @@ export interface Media {
    */
   alt?: string | null;
   fileSizeMb?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1419,6 +1430,422 @@ export interface SpacerElement {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiHeroBlock".
+ */
+export interface SigiHeroBlock {
+  variant?: ('home' | 'ats' | 'hr' | 'mobile' | 'center') | null;
+  tone?: ('sky' | 'lavender' | 'cyan' | 'peach' | 'white') | null;
+  eyebrow?: string | null;
+  titleLineOne?: string | null;
+  titleLineTwo?: string | null;
+  description?: string | null;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  pills?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  images?:
+    | {
+        image?: (number | null) | Media;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cards?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        tone?: ('sky' | 'lavender' | 'cyan' | 'peach' | 'white') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCardsBlock".
+ */
+export interface SigiCardsBlock {
+  variant?: ('stats' | 'products' | 'services') | null;
+  tone?: ('white' | 'cyan' | 'sky') | null;
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  items?:
+    | {
+        eyebrow?: string | null;
+        title?: string | null;
+        description?: string | null;
+        note?: string | null;
+        linkLabel?: string | null;
+        href?: string | null;
+        tone?: ('sky' | 'lavender' | 'cyan' | 'peach' | 'white') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiStoryBlock".
+ */
+export interface SigiStoryBlock {
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  steps?:
+    | {
+        label?: string | null;
+        title?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiFlowBlock".
+ */
+export interface SigiFlowBlock {
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  steps?:
+    | {
+        label?: string | null;
+        title?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  rows?:
+    | {
+        items?:
+          | {
+              title?: string | null;
+              description?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiFlow';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiPhonesBlock".
+ */
+export interface SigiPhonesBlock {
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  items?:
+    | {
+        eyebrow?: string | null;
+        title?: string | null;
+        problem?: string | null;
+        solution?: string | null;
+        caseStudy?: string | null;
+        image?: (number | null) | Media;
+        listTitle?: string | null;
+        list?:
+          | {
+              title?: string | null;
+              meta?: string | null;
+              badge?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiPhones';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCasesBlock".
+ */
+export interface SigiCasesBlock {
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  tone?: ('sky' | 'lavender' | 'cyan') | null;
+  productLabel?: string | null;
+  items?:
+    | {
+        audience?: string | null;
+        problemTitle?: string | null;
+        problem?: string | null;
+        benefitTitle?: string | null;
+        benefit?: string | null;
+        featureTitle?: string | null;
+        features?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        visual?: ('card' | 'phone' | 'tsunami' | 'redflags' | 'preset' | 'tier' | 'bgc' | 'queue') | null;
+        image?: (number | null) | Media;
+        cardTitle?: string | null;
+        cardItems?:
+          | {
+              title?: string | null;
+              meta?: string | null;
+              badge?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiCases';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiPlansBlock".
+ */
+export interface SigiPlansBlock {
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  plans?:
+    | {
+        name?: string | null;
+        badge?: string | null;
+        price?: string | null;
+        unit?: string | null;
+        description?: string | null;
+        features?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        isHighlighted?: boolean | null;
+        ctaLabel?: string | null;
+        ctaHref?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  footnote?: string | null;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiPlans';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiEstimateBlock".
+ */
+export interface SigiEstimateBlock {
+  anchor?: string | null;
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  plans?:
+    | {
+        name?: string | null;
+        monthlyPerEmployee?: number | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiEstimate';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCompareBlock".
+ */
+export interface SigiCompareBlock {
+  header: {
+    eyebrow?: string | null;
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  columns?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  groups?:
+    | {
+        title?: string | null;
+        rows?:
+          | {
+              feature?: string | null;
+              first?: string | null;
+              second?: string | null;
+              third?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiCompare';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCtaBlock".
+ */
+export interface SigiCtaBlock {
+  eyebrow?: string | null;
+  header: {
+    /**
+     * Press Enter for a new line.
+     */
+    title: string;
+    description?: string | null;
+  };
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
+         */
+        href: string;
+        style?: ('fill' | 'stroke') | null;
+        id?: string | null;
+      }[]
+    | null;
+  whatsappMessage?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sigiCta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact-submissions".
  */
 export interface ContactSubmission {
@@ -1720,6 +2147,16 @@ export interface PagesSelect<T extends boolean = true> {
         promoBento?: T | PromoBentoBlockSelect<T>;
         partners?: T | PartnersBlockSelect<T>;
         layoutSection?: T | LayoutSectionBlockSelect<T>;
+        sigiHero?: T | SigiHeroBlockSelect<T>;
+        sigiCards?: T | SigiCardsBlockSelect<T>;
+        sigiStory?: T | SigiStoryBlockSelect<T>;
+        sigiFlow?: T | SigiFlowBlockSelect<T>;
+        sigiPhones?: T | SigiPhonesBlockSelect<T>;
+        sigiCases?: T | SigiCasesBlockSelect<T>;
+        sigiPlans?: T | SigiPlansBlockSelect<T>;
+        sigiEstimate?: T | SigiEstimateBlockSelect<T>;
+        sigiCompare?: T | SigiCompareBlockSelect<T>;
+        sigiCta?: T | SigiCtaBlockSelect<T>;
         badge?: T | BadgeElementSelect<T>;
         heading?: T | HeadingElementSelect<T>;
         paragraph?: T | ParagraphElementSelect<T>;
@@ -2462,12 +2899,389 @@ export interface SpacerElementSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiHeroBlock_select".
+ */
+export interface SigiHeroBlockSelect<T extends boolean = true> {
+  variant?: T;
+  tone?: T;
+  eyebrow?: T;
+  titleLineOne?: T;
+  titleLineTwo?: T;
+  description?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  pills?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  images?:
+    | T
+    | {
+        image?: T;
+        label?: T;
+        id?: T;
+      };
+  cards?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        tone?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCardsBlock_select".
+ */
+export interface SigiCardsBlockSelect<T extends boolean = true> {
+  variant?: T;
+  tone?: T;
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  items?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+        note?: T;
+        linkLabel?: T;
+        href?: T;
+        tone?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiStoryBlock_select".
+ */
+export interface SigiStoryBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  steps?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiFlowBlock_select".
+ */
+export interface SigiFlowBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  steps?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  note?: T;
+  rows?:
+    | T
+    | {
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiPhonesBlock_select".
+ */
+export interface SigiPhonesBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  items?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        problem?: T;
+        solution?: T;
+        caseStudy?: T;
+        image?: T;
+        listTitle?: T;
+        list?:
+          | T
+          | {
+              title?: T;
+              meta?: T;
+              badge?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCasesBlock_select".
+ */
+export interface SigiCasesBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  tone?: T;
+  productLabel?: T;
+  items?:
+    | T
+    | {
+        audience?: T;
+        problemTitle?: T;
+        problem?: T;
+        benefitTitle?: T;
+        benefit?: T;
+        featureTitle?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        visual?: T;
+        image?: T;
+        cardTitle?: T;
+        cardItems?:
+          | T
+          | {
+              title?: T;
+              meta?: T;
+              badge?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiPlansBlock_select".
+ */
+export interface SigiPlansBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  plans?:
+    | T
+    | {
+        name?: T;
+        badge?: T;
+        price?: T;
+        unit?: T;
+        description?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        isHighlighted?: T;
+        ctaLabel?: T;
+        ctaHref?: T;
+        id?: T;
+      };
+  footnote?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiEstimateBlock_select".
+ */
+export interface SigiEstimateBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  plans?:
+    | T
+    | {
+        name?: T;
+        monthlyPerEmployee?: T;
+        description?: T;
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCompareBlock_select".
+ */
+export interface SigiCompareBlockSelect<T extends boolean = true> {
+  header?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  columns?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  groups?:
+    | T
+    | {
+        title?: T;
+        rows?:
+          | T
+          | {
+              feature?: T;
+              first?: T;
+              second?: T;
+              third?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SigiCtaBlock_select".
+ */
+export interface SigiCtaBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  header?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        style?: T;
+        id?: T;
+      };
+  whatsappMessage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
   displayName?: T;
   alt?: T;
   fileSizeMb?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

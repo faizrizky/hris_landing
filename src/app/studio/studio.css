@@ -1,6 +1,6 @@
 /*
- * HRIS Studio — Puck's own layout (same structure as the Puck demo) in the
- * HRIS theme: sky-blue→navy rail, sky-blue workspace, frosted white panels
+ * Sigi Studio — Puck's own layout (same structure as the Puck demo) in the
+ * Sigi theme: sky-blue→navy rail, sky-blue workspace, frosted white panels
  * joined edge to edge, blue accent (same as the CMS admin). Puck is recoloured through its design tokens; the only
  * selectors on Puck internals are the `[class*=…]` rules below (gradient and
  * blur, which tokens can't express). This file is also copied into the
@@ -11,7 +11,7 @@
   --hris-rail: linear-gradient(180deg, #38bdf8 0%, #1f7ae0 45%, #0b2e7a 100%);
   --hris-accent-gradient: linear-gradient(135deg, #38bdf8 0%, #1f7ae0 100%);
 
-  /* Puck's accent scale → HRIS blue. */
+  /* Puck's accent scale → Sigi blue. */
   --puck-color-azure-01: #06294f;
   --puck-color-azure-02: #0b3a6e;
   --puck-color-azure-03: #1455a3;
@@ -776,7 +776,7 @@ select.studio-input {
   }
 }
 
-/* ── Header controls in the HRIS theme (secondary buttons, icons, select) ─ */
+/* ── Header controls in the Sigi theme (secondary buttons, icons, select) ─ */
 
 .studio-body [class*="_Button--secondary_"] {
   border: 1px solid rgb(31 122 224 / 0.2);

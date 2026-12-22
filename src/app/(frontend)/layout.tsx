@@ -16,8 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html className={GeistSans.variable} lang="id" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MARK_SCRIPT_READY }} />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/favicon.png" rel="icon" type="image/png" />
       </head>
       <body suppressHydrationWarning>
         <a
@@ -35,9 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
-  title: { default: 'HRIS', template: '%s | HRIS' },
-  description: 'Aplikasi HR untuk absensi, cuti, lembur, approval, dan slip gaji.',
-  openGraph: { siteName: 'HRIS', locale: 'id_ID', type: 'website' },
+  title: { default: 'Sigi', template: '%s | Sigi' },
+  description: 'Rekrutmen AI, Background Check sesuai UU PDP, HRIS, dan aplikasi karyawan dalam satu platform.',
+  openGraph: { siteName: 'Sigi', locale: 'id_ID', type: 'website' },
 }
 
 export const viewport: Viewport = {

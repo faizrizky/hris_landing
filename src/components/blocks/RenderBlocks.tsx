@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import { sigiBlockComponents } from "@/features/sigi/components/render-map";
 import type { Page } from "@/types/cms";
 
 import { ContactFormBlock } from "./ContactForm";
@@ -62,6 +63,7 @@ const components: { [T in BlockType]: BlockComponent<T> } = {
   promoBento: PromoBentoBlock,
   partners: PartnersBlock,
   layoutSection: LayoutSectionBlock,
+  ...sigiBlockComponents,
   badge: ElementBlock,
   heading: ElementBlock,
   paragraph: ElementBlock,

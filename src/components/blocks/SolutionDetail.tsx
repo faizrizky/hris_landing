@@ -17,7 +17,7 @@ export const SOLUTION_DETAIL_TEXT = {
   tag: "SOLUSI",
   demoAction: "Minta demo",
   painsTitle: "Yang biasanya menyita waktu",
-  helpTitle: "Cara HRIS membantu",
+  helpTitle: "Cara Sigi membantu",
   featureLink: "Lihat fitur",
   faqTag: "FAQ",
   faqTitle: "Pertanyaan umum",
@@ -111,7 +111,7 @@ export function SolutionFaqSection({ faqs }: { faqs: NonNullable<Solution["faqs"
   return <FaqSection tag={tagFor(SOLUTION_DETAIL_TEXT.faqTag)} title={SOLUTION_DETAIL_TEXT.faqTitle} items={faqs} />;
 }
 
-/** Halaman detail satu solusi: hero, masalah yang sering dihadapi, cara HRIS membantu, dan FAQ. */
+/** Halaman detail satu solusi: hero, masalah yang sering dihadapi, cara Sigi membantu, dan FAQ. */
 export function SolutionDetail({ solution }: { solution: Solution }) {
   const pains = solution.pains ?? [];
   const points = solution.points ?? [];

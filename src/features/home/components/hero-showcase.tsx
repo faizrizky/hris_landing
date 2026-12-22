@@ -99,7 +99,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ mockup }) => {
         >
           {phoneScreen ? (
             // eslint-disable-next-line @next/next/no-img-element -- tangkapan layar dari CMS, ukurannya tetap
-            <img src={phoneScreen.url ?? ''} alt={phoneScreen.alt || 'Layar aplikasi HRIS'} className="h-full w-full object-cover object-top" />
+            <img src={phoneScreen.url ?? ''} alt={phoneScreen.alt || 'Layar aplikasi Sigi'} className="h-full w-full object-cover object-top" />
           ) : (
           <>
           <p className="mt-4 text-[10px] font-bold">{mockup.attendanceTitle}</p>

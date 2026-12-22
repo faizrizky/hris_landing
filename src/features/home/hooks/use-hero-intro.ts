@@ -21,7 +21,7 @@ export const useHeroIntro = (rootRef: RefObject<HTMLElement | null>) => {
     () => {
       const root = rootRef.current
 
-      if (!root) return
+      if (!root || !root.querySelector(HERO_WORD_SELECTOR)) return
 
       const matchMedia = gsap.matchMedia()
 

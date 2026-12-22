@@ -1,7 +1,7 @@
 import React from 'react'
 
 /**
- * Ikon bawaan aplikasi HRIS, disalin dari hris-mobile/src/constants/icons.ts supaya landing memakai gambar yang sama
+ * Ikon bawaan aplikasi Sigi, disalin dari hris-mobile/src/constants/icons.ts supaya landing memakai gambar yang sama
  * dengan aplikasi: kanvas 24, garis 1,9, ujung dan sambungan membulat.
  */
 export const APP_ICON_PATHS = {
