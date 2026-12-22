@@ -66,7 +66,7 @@ export const CurvedLine: React.FC<CurvedLineProps> = ({ className }) => (
   </svg>
 )
 
-/** Logo HRIS sama dengan ikon aplikasi mobile: huruf H dengan sosok orang di antara tiangnya, di atas kotak biru. */
+/** Logo Sigi (`public/sigi-mark.png`) diikuti nama merek dari CMS. */
 export const BrandLogo: React.FC<{ name: string; tone: 'dark' | 'light'; className?: string }> = ({
   name,
   tone,
@@ -79,19 +79,7 @@ export const BrandLogo: React.FC<{ name: string; tone: 'dark' | 'light'; classNa
       className,
     )}
   >
-    <svg aria-hidden width="32" height="32" viewBox="0 0 1024 1024">
-      <defs>
-        <linearGradient id="logo-latar" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2490EF" />
-          <stop offset="1" stopColor="#1B6FC9" />
-        </linearGradient>
-      </defs>
-      <rect width="1024" height="1024" rx="230" fill="url(#logo-latar)" />
-      <rect x="300" y="292" width="86" height="440" rx="43" fill="#fff" />
-      <rect x="638" y="292" width="86" height="440" rx="43" fill="#fff" />
-      <rect x="386" y="498" width="252" height="84" fill="#fff" />
-      <circle cx="512" cy="372" r="54" fill="#fff" />
-    </svg>
+    <img src="/sigi-mark.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-contain" />
     {name}
   </span>
 )

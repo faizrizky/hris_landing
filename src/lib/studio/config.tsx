@@ -10,6 +10,7 @@ import { layoutComponents } from "./blocks/layout";
 import { renderStudioRoot } from "./blocks/root";
 import type { AnyProps } from "./blocks/metadata";
 import { sectionComponents } from "./blocks/sections";
+import { sigiComponents } from "./blocks/sigi";
 
 export type { StudioMetadata } from "./blocks/metadata";
 
@@ -20,6 +21,7 @@ export function createStudioConfig(context: StudioContext): Config {
 
   const components: Record<string, ComponentConfig<AnyProps>> = {
     ...sectionComponents(f),
+    ...sigiComponents(f),
     ...layoutComponents(f),
   };
 

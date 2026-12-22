@@ -57,10 +57,11 @@ export const severanceCalculator: CalculatorDefinition = {
       hint: 'Pilih sesuai alasan PHK pada PP 35/2021. Jika ragu, konsultasikan dengan ahli hukum ketenagakerjaan.',
       defaultValue: '1',
       options: [
-        { label: '1 kali', value: '1' },
-        { label: '0,75 kali', value: '0.75' },
-        { label: '0,5 kali', value: '0.5' },
-        { label: '1,75 kali', value: '1.75' },
+        { label: '1 kali (contoh: efisiensi/tutup akibat rugi tertentu)', value: '1' },
+        { label: '0,5 kali (contoh: efisiensi mencegah kerugian)', value: '0.5' },
+        { label: '0,75 kali (contoh: sakit berkepanjangan / alasan tertentu)', value: '0.75' },
+        { label: '1,75 kali (contoh: pensiun)', value: '1.75' },
+        { label: '2 kali (contoh: pekerja meninggal dunia)', value: '2' },
       ],
     },
     {

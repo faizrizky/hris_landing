@@ -5,7 +5,7 @@ import "../(frontend)/globals.css";
 import "./studio.css";
 
 export const metadata: Metadata = {
-  title: "HRIS Studio",
+  title: "Sigi Studio",
   robots: { index: false, follow: false },
 };
 

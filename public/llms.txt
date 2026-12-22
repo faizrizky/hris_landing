@@ -1,0 +1,35 @@
+# Sigi
+
+> Sigi adalah ekosistem Rekrutmen AI (Resume Screening deterministik & Background Check berbasis persetujuan UU PDP), Core HRIS, dan Aplikasi Mobile untuk startup hingga perusahaan menengah-besar di Indonesia.
+
+## Fokus Produk Utama
+- **Rekrutmen AI — Resume Screening (`/rekrutmen`)**: Skoring CV deterministik berbasis 9 metrik berbobot (Relevansi Skill, Pengalaman, Format ATS, Konsistensi Tanggal, Kelengkapan, Pendidikan, Tata Tulis, Pencapaian, Sertifikasi) tanpa halusinasi dan hemat biaya untuk volume besar.
+- **Background Check & Analisis Sentimen (`/rekrutmen`)**: Pemeriksaan jejak digital kandidat berbasis tautan persetujuan kandidat (UU PDP No. 27 Tahun 2022) dengan verifikasi wajib oleh HR (human-in-the-loop).
+- **Core HRIS (`/hris`)**: Database karyawan, absensi wajah + GPS offline, shift, cuti, lembur, approval berjenjang, slip gaji online, ringkasan PPh 21 & BPJS, dokumen digital, dan hak akses berbasis peran. Tidak mencakup akuntansi/finance ERP penuh.
+- **Aplikasi Mobile (`/mobile-app`)**: Absensi wajah, anti-mock geofencing, antrean offline, pengajuan cuti/lembur, approval atasan, dan slip gaji karyawan.
+
+## Strategi Adopsi Tanpa Migrasi Paksa
+- Perusahaan tidak perlu mengganti sistem HRIS lama pada hari pertama.
+- Tersedia **Pilot Gratis 10–20 CV (1 lowongan)** dengan Mutual NDA & DPA (opsi hapus permanen bila tidak berlangganan).
+
+## Model Harga (`/harga`)
+- **Rekrutmen AI (ATS + BGC)**: Kuota CV bulanan gabungan (*pooled quota*) dengan unlimited lowongan aktif (Starter 100 CV/bln, Growth 500 CV/bln, Enterprise 2.000+ CV/bln). CV duplikat atau file rusak tidak memotong kuota; Background Check opsional terpisah.
+- **Core HRIS + Aplikasi Mobile**: Per karyawan per bulan (Basic Rp11.900, Essential Rp19.900, Suite Rp25.000+ per karyawan/bln).
+
+## Tools Kalkulator HR Gratis (`/tools`)
+- Kalkulator Upah Lembur (`/tools/kalkulator-upah-lembur`)
+- Kalkulator THR (`/tools/kalkulator-thr`)
+- Kalkulator Upah Harian (`/tools/kalkulator-upah-harian`)
+- Kalkulator Kompensasi PKWT (`/tools/kalkulator-kompensasi-pkwt`)
+- Kalkulator Pesangon (`/tools/kalkulator-pesangon`)
+- Kalkulator Cuti Proporsional (`/tools/kalkulator-cuti-proporsional`)
+- Kalkulator Bonus (`/tools/kalkulator-bonus`)
+- Kalkulator Cost per Hire (`/tools/kalkulator-cost-per-hire`)
+- Kalkulator Turnover (`/tools/kalkulator-turnover`)
+
+## Halaman & Kontak
+- Beranda: /
+- Jadwalkan Demo & Pilot Gratis: /demo
+- Kebijakan Privasi (UU PDP): /privasi
+- WhatsApp: +62 857-1437-1106
+- Email: halo@sigihr.tech

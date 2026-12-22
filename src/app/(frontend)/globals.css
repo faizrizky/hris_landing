@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Sistem desain HRIS: putih bersih, satu aksen biru, pita warna lembut sebagai pemisah bagian.
+ * Sistem desain Sigi: putih bersih, satu aksen biru, pita warna lembut sebagai pemisah bagian.
  * Permukaan dibedakan lewat selisih warna dan garis tipis, bukan bayangan, gradien, atau label pil.
  * Skala tipografi hanya lima langkah.
  */
@@ -393,4 +393,59 @@ main:has(.home-cta) + footer .footer-invitation {
   max-width: none;
   margin: 0;
   padding: 0;
+}
+
+/* ---------- Blok Sigi ---------- */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-paper);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-outline:hover {
+  border-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes marquee-left {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .marquee-track-left,
+  .marquee-track-right {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    animation: marquee-left 36s linear infinite;
+  }
+  .marquee-track-right {
+    animation: marquee-right 40s linear infinite;
+  }
+  .marquee-wrap:hover > div {
+    animation-play-state: paused;
+  }
 }

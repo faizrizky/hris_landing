@@ -22,7 +22,7 @@ export function StudioMessage({
         <div className="studio-brand">
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand mark */}
           <img className="studio-brand__mark" src="/icon.png" alt="" width={28} height={28} />
-          <span>HRIS Studio</span>
+          <span>Sigi Studio</span>
         </div>
         <h1>{title}</h1>
         {body && <p className="studio-muted">{body}</p>}

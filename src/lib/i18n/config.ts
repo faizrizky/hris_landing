@@ -1,5 +1,5 @@
 /**
- * Situs HRIS hanya berbahasa Indonesia. CMS menyimpan konten dalam id (utama) dan en (cadangan),
+ * Situs Sigi hanya berbahasa Indonesia. CMS menyimpan konten dalam id (utama) dan en (cadangan),
  * tetapi halaman publik belum memakai awalan bahasa.
  */
 export const locales = ["id"] as const;

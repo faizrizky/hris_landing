@@ -31,7 +31,7 @@ export function FeatureBandBlock({ block }: { block: Block; ctx: BlockContext })
       <PhoneFrame tone={isFace ? "sky" : "lavender"} isScreenshot={Boolean(screenImage)}>
         {screenImage ? (
           // eslint-disable-next-line @next/next/no-img-element -- tangkapan layar dari CMS, ukurannya tetap
-          <img src={screenImage.url ?? ""} alt={screenImage.alt || "Layar aplikasi HRIS"} loading="lazy" className="h-full w-full object-cover object-top" />
+          <img src={screenImage.url ?? ""} alt={screenImage.alt || "Layar aplikasi Sigi"} loading="lazy" className="h-full w-full object-cover object-top" />
         ) : isFace ? (
           <FaceClockScreen
             title={block.screenTitle}

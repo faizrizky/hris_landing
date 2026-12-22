@@ -35,7 +35,7 @@ type Mock = Feature["mock"];
 const toPhoneScreen = (field: Mock["screen"]) => {
   const media = asMedia(field);
 
-  return media?.url ? { src: media.url, alt: media.alt || "Layar aplikasi HRIS" } : null;
+  return media?.url ? { src: media.url, alt: media.alt || "Layar aplikasi Sigi" } : null;
 };
 
 export function FeatureHeroSection({
