@@ -41,7 +41,7 @@ export function SigiPlans({ anchor, header, plans, footnote, buttons }: SigiBloc
                   ))}
                 </ul>
                 {plan.ctaLabel && plan.ctaHref && (
-                  <Link href={plan.ctaHref} className={`mt-auto w-full ${isDark ? 'btn-on-dark' : 'btn'}`}>
+                  <Link href={plan.ctaHref} className={`mt-auto w-full ${isDark ? 'btn btn-on-dark' : 'btn'}`}>
                     {plan.ctaLabel}
                   </Link>
                 )}

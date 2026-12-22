@@ -23,7 +23,7 @@ interface BoardVisualProps {
 
 /** Papan kartu berwarna dengan objek melayang, seperti papan pengajuan di beranda. */
 export const BoardVisual: React.FC<BoardVisualProps> = ({ boardClassName, cards, accessory }) => (
-  <div aria-hidden className="relative mx-auto w-full max-w-[520px] py-6">
+  <div aria-hidden className="relative mx-auto w-full max-w-[520px] pb-20 pt-6">
     <DotGrid tone="teal" columns={8} rows={3} className="absolute -top-2 right-4 hidden md:block" />
     <div className={cn('rounded-2xl p-5 md:p-6', boardClassName)}>
       <ul className="grid grid-cols-2 gap-3">
@@ -41,7 +41,7 @@ export const BoardVisual: React.FC<BoardVisualProps> = ({ boardClassName, cards,
         ))}
       </ul>
     </div>
-    <div className="absolute -bottom-4 -left-3 md:-left-8" data-parallax="0.3">
+    <div className="absolute -left-3 bottom-0 md:-left-8" data-parallax="0.3">
       <div data-enter="pop">
         <div data-float>{accessory}</div>
       </div>

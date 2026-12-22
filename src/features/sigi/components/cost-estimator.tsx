@@ -126,7 +126,7 @@ export function CostEstimator({ title, description, plans, action }: CostEstimat
 
           <div>
             <label htmlFor="plan-select" className="block text-sm font-semibold text-ink">
-              Pilih Paket
+              Pilih paket (harga per karyawan / bulan)
             </label>
             <select
               id="plan-select"
@@ -136,7 +136,7 @@ export function CostEstimator({ title, description, plans, action }: CostEstimat
             >
               {plans.map((p, index) => (
                 <option key={p.name} value={index}>
-                  {p.name} — {formatRupiah(p.rate)} / karyawan / bln
+                  {p.name} — {formatRupiah(p.rate)}
                 </option>
               ))}
             </select>
@@ -168,7 +168,7 @@ export function CostEstimator({ title, description, plans, action }: CostEstimat
           </div>
 
           {action && (
-            <Link href={action.href} className="btn-on-dark mt-5 w-full">
+            <Link href={action.href} className="btn btn-on-dark mt-5 w-full">
               {action.label}
               <ArrowRight className="h-4 w-4" />
             </Link>

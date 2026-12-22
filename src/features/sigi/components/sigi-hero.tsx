@@ -52,7 +52,7 @@ export function SigiHero(props: HeroProps) {
     <MotionSection className="relative overflow-hidden pb-14 pt-28 md:pb-20 md:pt-32">
       <div aria-hidden="true" className={`absolute inset-x-0 top-0 -z-10 h-full ${tone.bg} [mask-image:linear-gradient(to_bottom,black,transparent)]`} />
       <div aria-hidden="true" data-parallax="0.35" className={`pointer-events-none absolute -right-24 top-8 -z-10 h-[480px] w-[480px] rounded-full blur-3xl ${tone.glow}`} />
-      <div className={`container relative grid items-center gap-12 ${isCentered ? '' : 'lg:grid-cols-[0.9fr_1.2fr]'}`}>
+      <div className={`container relative grid items-center gap-12 [&>*]:min-w-0 ${isCentered ? '' : 'lg:grid-cols-[0.9fr_1.2fr]'}`}>
         <div className={isCentered ? 'mx-auto max-w-3xl text-center' : ''}>
           {eyebrow && <p data-hero-fade className={`eyebrow ${tone.text}`}>{eyebrow}</p>}
           <h1 className="t-display mt-4 text-ink">
@@ -87,7 +87,7 @@ export function SigiHero(props: HeroProps) {
             {variant === 'mobile' ? (
               <div className="flex items-center justify-center gap-4 sm:gap-6">
                 {(images ?? []).map((shot, index) => (
-                  <PhoneShot key={shot.id ?? index} image={shot.image} className="w-[140px] sm:w-[190px]" />
+                  <PhoneShot key={shot.id ?? index} image={shot.image} className="w-[31%] sm:w-[190px]" />
                 ))}
               </div>
             ) : (

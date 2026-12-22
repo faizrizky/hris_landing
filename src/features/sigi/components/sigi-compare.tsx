@@ -21,12 +21,12 @@ export function SigiCompare({ header, columns, groups }: SigiBlock<'sigiCompare'
       <div className="container" data-gsap-reveal>
         <SectionHeading header={header} />
         <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-paper">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          <table className="w-full border-collapse text-left text-xs sm:min-w-[640px] sm:text-sm">
             <thead>
               <tr className="border-b border-line bg-tint-sky/60">
-                <th className="px-6 py-4 font-bold text-ink">Fitur</th>
+                <th className="px-3 py-4 sm:px-6 font-bold text-ink">Fitur</th>
                 {(columns ?? []).map((column, index) => (
-                  <th key={column.id ?? index} className="px-4 py-4 text-center font-bold text-ink">
+                  <th key={column.id ?? index} className="px-1.5 py-4 text-center sm:px-4 font-bold text-ink">
                     {column.text}
                   </th>
                 ))}
@@ -36,15 +36,15 @@ export function SigiCompare({ header, columns, groups }: SigiBlock<'sigiCompare'
               {(groups ?? []).map((group, groupIndex) => (
                 <Fragment key={group.id ?? groupIndex}>
                   <tr className="border-b border-line bg-tint-lavender/35">
-                    <th colSpan={4} className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-ink">
+                    <th colSpan={4} className="px-3 py-2.5 sm:px-6 text-xs font-bold uppercase tracking-wider text-ink">
                       {group.title}
                     </th>
                   </tr>
                   {(group.rows ?? []).map((row, rowIndex) => (
                     <tr key={row.id ?? rowIndex} className="border-b border-line/70">
-                      <td className="px-6 py-3.5 text-ink-soft">{row.feature}</td>
+                      <td className="px-3 py-3.5 sm:px-6 text-ink-soft">{row.feature}</td>
                       {[row.first, row.second, row.third].map((value, cellIndex) => (
-                        <td key={cellIndex} className="px-4 py-3.5 text-center">
+                        <td key={cellIndex} className="px-1.5 py-3.5 text-center sm:px-4">
                           <CompareCell value={value} />
                         </td>
                       ))}

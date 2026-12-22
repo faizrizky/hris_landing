@@ -50,7 +50,7 @@ export const PanelVisual: React.FC<PanelVisualProps> = ({ panelClassName, badge,
           className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold shadow-[0_10px_24px_-12px_rgba(20,20,60,0.35)]"
         >
           <span className={cn('h-2 w-2 shrink-0 rounded-full', ACCENT_DOT_CLASS[getAccentByIndex(index)])} />
-          <span className="truncate">{chip}</span>
+          <span className="line-clamp-2">{chip}</span>
         </div>
         </div>
       </div>

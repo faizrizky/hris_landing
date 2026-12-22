@@ -46,7 +46,7 @@ export const PhoneVisual: React.FC<PhoneVisualProps> = ({ tone, title, rows, acc
           ) : (
           <div className="flex h-full flex-col text-ink">
             <div className={cn('px-5 pb-6 pt-10 text-white', tone === 'sky' ? 'bg-accent-blue' : 'bg-phone-lavender')}>
-              <p className="truncate text-lg font-bold">{title}</p>
+              <p className="line-clamp-2 text-lg font-bold">{title}</p>
             </div>
             <ul className="divide-y divide-black/5 px-4">
               {rows.slice(0, MAX_PHONE_ROWS).map((row, index) => {
@@ -61,14 +61,14 @@ export const PhoneVisual: React.FC<PhoneVisualProps> = ({ tone, title, rows, acc
                     {getInitials(row.title)}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold">{row.title}</p>
-                    {row.detail && <p className="truncate text-[11px] text-ink-muted">{row.detail}</p>}
+                    <p className="line-clamp-2 text-xs font-semibold">{row.title}</p>
+                    {row.detail && <p className="line-clamp-2 text-[11px] text-ink-muted">{row.detail}</p>}
+                    {row.badge && (
+                      <span className="mt-1 inline-block rounded-full bg-accent-teal/30 px-2 py-0.5 text-[10px] font-semibold">
+                        {row.badge}
+                      </span>
+                    )}
                   </div>
-                  {row.badge && (
-                    <span className="shrink-0 rounded-full bg-accent-teal/30 px-2 py-0.5 text-[10px] font-semibold">
-                      {row.badge}
-                    </span>
-                  )}
                 </li>
                 )
               })}

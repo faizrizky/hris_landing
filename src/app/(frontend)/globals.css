@@ -246,6 +246,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 3rem;
   padding: 0 1.75rem;
   border-radius: 999px;
@@ -420,7 +421,27 @@ main:has(.home-cta) + footer .footer-invitation {
   border-color: var(--color-ink);
 }
 
+/* Tanpa animasi: kartu dibungkus biasa dan salinan untuk putaran disembunyikan. */
+.marquee-wrap > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.marquee-wrap > div > [aria-hidden='true'] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  .anim-hero-rise {
+    animation: hero-rise 0.45s ease-out both;
+  }
   @keyframes marquee-left {
     to {
       transform: translateX(-50%);
@@ -435,15 +456,18 @@ main:has(.home-cta) + footer .footer-invitation {
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   }
-  .marquee-track-left,
-  .marquee-track-right {
-    display: flex;
+  .marquee-wrap > .marquee-track-left,
+  .marquee-wrap > .marquee-track-right {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     width: max-content;
-    gap: 1rem;
     animation: marquee-left 36s linear infinite;
   }
-  .marquee-track-right {
+  .marquee-wrap > .marquee-track-right {
     animation: marquee-right 40s linear infinite;
+  }
+  .marquee-wrap > div > [aria-hidden='true'] {
+    display: block;
   }
   .marquee-wrap:hover > div {
     animation-play-state: paused;

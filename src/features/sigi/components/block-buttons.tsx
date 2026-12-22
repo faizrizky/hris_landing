@@ -18,7 +18,7 @@ export function BlockButtons({ buttons, isOnDark = false, className = 'mt-10' }:
         <Link
           key={button.href + button.label}
           href={button.href}
-          className={button.style === 'stroke' ? 'btn-outline' : isOnDark ? 'btn-on-dark' : 'btn'}
+          className={button.style === 'stroke' ? 'btn-outline' : isOnDark ? 'btn btn-on-dark' : 'btn'}
         >
           {button.label}
           {button.style !== 'stroke' && <ArrowRight className="h-4 w-4" />}

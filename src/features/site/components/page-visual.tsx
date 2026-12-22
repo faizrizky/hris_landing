@@ -67,8 +67,8 @@ export const PageVisual: React.FC<PageVisualProps> = ({ title, rows }) => {
               <li key={index} className="flex items-center gap-2.5 rounded-xl bg-tint-sky p-2.5 text-[11px]">
                 <span className={cn('h-2 w-2 shrink-0 rounded-full', TONE_BG_CLASS[getAccentByIndex(index)])} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{row.title}</span>
-                  {row.detail && <span className="block truncate text-[10px] text-ink-muted">{row.detail}</span>}
+                  <span className="line-clamp-2 font-semibold">{row.title}</span>
+                  {row.detail && <span className="line-clamp-2 text-[10px] text-ink-muted">{row.detail}</span>}
                 </span>
                 {row.badge && (
                   <span className="shrink-0 rounded-full bg-accent-yellow/30 px-2 py-0.5 text-[10px] font-medium">
@@ -94,7 +94,7 @@ export const PageVisual: React.FC<PageVisualProps> = ({ title, rows }) => {
           </div>
           <ul className="mt-4 flex flex-col items-center gap-1.5">
             {chips.map((chip, chipIndex) => (
-              <li key={chipIndex} className="max-w-full truncate rounded-full bg-tint-cyan px-2.5 py-0.5 text-[9px] font-medium">
+              <li key={chipIndex} className="max-w-full line-clamp-2 rounded-full bg-tint-cyan px-2.5 py-0.5 text-[9px] font-medium">
                 {chip.title}
               </li>
             ))}
@@ -118,8 +118,8 @@ export const PageVisual: React.FC<PageVisualProps> = ({ title, rows }) => {
                 TONE_BG_CLASS[getAccentByIndex(index + 1)],
               )}
             />
-            <p className="truncate text-[11px] font-bold">{card.title}</p>
-            {card.detail && <p className="mt-0.5 truncate text-[9px] text-ink-muted">{card.detail}</p>}
+            <p className="line-clamp-2 text-[11px] font-bold">{card.title}</p>
+            {card.detail && <p className="mt-0.5 line-clamp-2 text-[9px] text-ink-muted">{card.detail}</p>}
           </div>
         ))}
       </div>
