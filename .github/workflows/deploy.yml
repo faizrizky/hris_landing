@@ -57,7 +57,7 @@ jobs:
   deploy:
     needs: [build]
     # Jalan juga saat build dilewati (rollback). Berhenti menunggu persetujuan Environment "production".
-    if: ${{ always() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment:
       name: production
