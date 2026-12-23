@@ -29,7 +29,7 @@ export function SigiPlans({ anchor, header, plans, footnote, buttons }: SigiBloc
                 )}
                 <h3 className="mt-4 text-xl font-bold">{plan.name}</h3>
                 <p className="mt-2 text-3xl font-extrabold tracking-tight">
-                  {plan.price} <span className={`text-sm font-normal ${soft}`}>{plan.unit}</span>
+                  {plan.price} <span className={`mt-1 block text-sm font-normal tracking-normal ${soft}`}>{plan.unit}</span>
                 </p>
                 <p className={`mt-3 text-sm ${soft}`}>{plan.description}</p>
                 <ul className="mb-8 mt-6 space-y-2.5 text-sm">
