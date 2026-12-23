@@ -10,7 +10,7 @@ type StepId = (typeof STEP_IDS)[number]
 
 const STEP_STYLES: Record<StepId, { accent: string; bgPastel: string; ringActive: string }> = {
   problem: {
-    accent: 'text-accent-orange',
+    accent: 'text-[#b4491a]',
     bgPastel: 'bg-tint-peach border-accent-orange/30',
     ringActive: 'border-accent-orange bg-tint-peach shadow-[0_18px_48px_-28px_rgba(242,115,59,0.45)]',
   },
@@ -250,7 +250,7 @@ export function AtsStory({ steps }: AtsStoryProps) {
           <div key={step.id} className="space-y-4">
             <div className={cn('rounded-3xl border p-5', step.bgPastel)}>
               <p className={cn('text-xs font-bold uppercase tracking-wider', step.accent)}>{step.label}</p>
-              <h3 className="mt-1.5 text-lg font-bold text-ink">{step.title}</h3>
+              <h2 className="mt-1.5 text-lg font-bold text-ink">{step.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
             </div>
             <StepVisual step={step.id} />

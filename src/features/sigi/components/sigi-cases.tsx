@@ -39,7 +39,7 @@ export function SigiCases({ anchor, header, tone, productLabel, items }: CasesPr
                   {item.audience ? ` · ${item.audience}` : ''}
                 </p>
                 <div className="rounded-2xl border border-accent-orange/30 bg-tint-peach p-5">
-                  <p className="eyebrow text-accent-orange">Problem</p>
+                  <p className="eyebrow text-[#b4491a]">Problem</p>
                   <h3 className="mt-1.5 text-base font-bold text-ink">{item.problemTitle}</h3>
                   <p className="mt-1.5 leading-relaxed text-ink-soft">{item.problem}</p>
                 </div>

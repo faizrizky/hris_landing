@@ -13,7 +13,25 @@ const DEV_ALLOWED_ORIGINS = ['192.168.*.*', '10.*.*.*', '172.16.*.*', '*.local']
 /** Alamat CMS yang dipakai server landing untuk mengambil file media. */
 const CMS_SERVER_ORIGIN = new URL(process.env.MEDIA_PROXY_ORIGIN ?? process.env.CMS_URL ?? DEFAULT_CMS_URL).origin
 
+// Halaman hanya boleh dibingkai oleh CMS (live preview).
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+  {
+    key: 'Content-Security-Policy',
+    value: `frame-ancestors 'self' ${cmsUrl.origin}; base-uri 'self'; object-src 'none'; form-action 'self'`,
+  },
+  ...(process.env.NODE_ENV === 'production'
+    ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }]
+    : []),
+]
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }]
+  },
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
   allowedDevOrigins: DEV_ALLOWED_ORIGINS,
   async rewrites() {

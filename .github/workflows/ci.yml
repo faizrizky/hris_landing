@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: TruffleHog (rahasia yang masih hidup di riwayat git)
+        run: docker run --rm -v "$PWD:/repo" trufflesecurity/trufflehog:3.100.1@sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452 git file:///repo --results=verified --fail --no-update
+      - name: Semgrep
+        run: |
+          pipx install semgrep==1.188.0
+          semgrep scan --error --metrics=off --config p/javascript --config p/typescript \
+            --config p/secrets --config p/github-actions --config p/dockerfile .
+      - name: Trivy (paket rentan HIGH/CRITICAL yang sudah ada tambalannya)
+        run: >-
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 fs --scanners vuln
+          --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.24.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm audit --audit-level=high
+      - run: pnpm build
+      - name: Uji halaman yang dibangun (header, axe, Lighthouse, k6)
+        run: |
+          pnpm start &
+          timeout 60 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 2; done'
+          curl -sI http://localhost:3000 | grep -i '^content-security-policy:'
+          curl -sI http://localhost:3000 | grep -i '^x-content-type-options:'
+          npx --yes @axe-core/cli@4.14.1 http://localhost:3000/ --exit --load-delay 3000 --chromedriver-path "$CHROMEWEBDRIVER/chromedriver"
+          npx --yes lighthouse@13.9.1 http://localhost:3000/ --quiet --output=json --output-path=lh.json --chrome-flags="--headless=new --no-sandbox"
+          node -e 'const c=require("./lh.json").categories; console.log(Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v.score]))); process.exit(c.accessibility.score>=0.9?0:1)'
+          printf '%s\n' 'import http from "k6/http";' 'export const options={vus:5,duration:"20s",thresholds:{http_req_failed:["rate<0.01"],http_req_duration:["p(95)<2000"]}};' 'export default function(){http.get("http://localhost:3000/");}' \
+            | docker run --rm -i --network host grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276 run -q -
