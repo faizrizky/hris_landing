@@ -110,7 +110,8 @@ jobs:
           TAG: ${{ needs.versi.outputs.sha }}
           HOST: ${{ vars.PROD_HOST }}
         run: |
-          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes "root@$HOST" "landing $TAG"
+          # Koneksi dari GitHub kadang timeout; ulangi sambungannya saja, deploy tidak pernah dijalankan dua kali.
+          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ConnectionAttempts=6 "root@$HOST" "landing $TAG"
       - name: Catat versi (tag + GitHub Release)
         if: needs.versi.outputs.baru
         env:
